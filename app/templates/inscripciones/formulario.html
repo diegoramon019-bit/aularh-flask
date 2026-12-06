@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<section class="container py-4">
+    <h1 class="h3 mb-3">Inscribir empleado en un curso</h1>
+
+    {% if not hay_opciones %}
+        <p class="alert alert-info">
+            Para registrar una inscripción necesitás al menos un
+            <a href="{{ url_for('empleados.listar') }}">empleado</a>
+            y un <a href="{{ url_for('cursos.listar') }}">curso</a>.
+        </p>
+    {% else %}
+        <form method="post" class="card card-body" style="max-width: 650px;">
+            {{ form.hidden_tag() }}
+
+            {% if error %}
+                <div class="alert alert-warning" role="alert">{{ error }}</div>
+            {% endif %}
+
+            {% if form.csrf_token.errors %}
+                <p class="alert alert-warning">Recargá el formulario y volvé a intentar.</p>
+            {% endif %}
+
+            {% for campo in [form.empleado_id, form.curso_id] %}
+                <div class="mb-3">
+                    {{ campo.label(class_="form-label") }}
+                    {{ campo(class_="form-select" ~ (" is-invalid" if campo.errors else "")) }}
+                    {% for mensaje in campo.errors %}
+                        <div class="invalid-feedback">{{ mensaje }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div>
+                <button type="submit" class="btn btn-primary">Confirmar inscripción</button>
+                <a href="{{ url_for('inscripciones.listar') }}"
+                   class="btn btn-outline-secondary">Volver</a>
+            </div>
+        </form>
+    {% endif %}
+</section>
+{% endblock %}

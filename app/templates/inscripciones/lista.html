@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<section class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Inscripciones</h1>
+        <a class="btn btn-primary" href="{{ url_for('inscripciones.crear') }}">
+            + Nueva inscripción
+        </a>
+    </div>
+
+    {% if inscripciones %}
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Empleado</th>
+                        <th>Curso</th>
+                        <th>Fecha de inscripción</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in inscripciones %}
+                        <tr>
+                            <td>{{ i.empleado.apellido }}, {{ i.empleado.nombre }}</td>
+                            <td>{{ i.curso.titulo }}</td>
+                            <td>{{ i.fecha_inscripcion.strftime("%d/%m/%Y") }}</td>
+                            <td class="text-end">
+                                <form method="post"
+                                      action="{{ url_for('inscripciones.cancelar', inscripcion_id=i.id) }}"
+                                      onsubmit="return confirm('¿Cancelar esta inscripción y liberar el lugar?');">
+                                    {{ form_cancelar.csrf_token(id="csrf-cancelar-" ~ i.id) }}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        Cancelar inscripción
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="alert alert-info">Todavía no hay empleados inscriptos en cursos.</p>
+    {% endif %}
+
+    <a href="{{ url_for('cursos.listar') }}">Ver cupos por curso</a>
+</section>
+{% endblock %}

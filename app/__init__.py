@@ -23,6 +23,8 @@ def create_app():
     from .empleados import empleados_bp
     from .cursos import cursos_bp
     app.register_blueprint(cursos_bp)
+    from .inscripciones import inscripciones_bp
+    app.register_blueprint(inscripciones_bp)
 
     app.register_blueprint(principal_bp)
     app.register_blueprint(empleados_bp)

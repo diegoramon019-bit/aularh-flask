@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from wtforms import DateField, EmailField, IntegerField, StringField, SubmitField
 from wtforms.validators import DataRequired, Email, InputRequired, Length, NumberRange
-
+from wtforms import DateField, EmailField, IntegerField, SelectField, StringField, SubmitField
 
 def limpiar(valor):
     return valor.strip() if valor else valor
@@ -76,3 +76,16 @@ class CursoForm(FlaskForm):
     )
 
     guardar = SubmitField("Guardar curso")
+
+class InscripcionForm(FlaskForm):
+    empleado_id = SelectField(
+        "Empleado",
+        coerce=int,
+        validators=[InputRequired(message="Seleccioná un empleado.")],
+    )
+
+    curso_id = SelectField(
+        "Curso",
+        coerce=int,
+        validators=[InputRequired(message="Seleccioná un curso.")],
+    )
