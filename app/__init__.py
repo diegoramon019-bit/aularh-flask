@@ -18,10 +18,12 @@ def create_app():
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
     db.init_app(app)
 
-    from . import models  # Registra Empleado, Curso e Inscripcion.
+    from . import models
     from .principal import principal_bp
+    from .empleados import empleados_bp
 
     app.register_blueprint(principal_bp)
+    app.register_blueprint(empleados_bp)
 
     @app.cli.command("init-db")
     def init_db():

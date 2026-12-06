@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<section class="container py-4">
+    <h1 class="h3 mb-3">Registrar empleado</h1>
+
+    <form method="post" class="card card-body" style="max-width: 620px;">
+        {{ form.hidden_tag() }}
+
+        {% if error %}
+            <div class="alert alert-danger" role="alert">{{ error }}</div>
+        {% endif %}
+
+        {% if form.csrf_token.errors %}
+            <div class="alert alert-warning" role="alert">
+                El formulario venció. Recargá la página antes de volver a guardar.
+            </div>
+        {% endif %}
+
+        {% for campo in [form.documento, form.nombre, form.apellido, form.email] %}
+            <div class="mb-3">
+                {{ campo.label(class_="form-label") }}
+                {{ campo(class_="form-control" ~ (" is-invalid" if campo.errors else "")) }}
+                {% for mensaje in campo.errors %}
+                    <div class="invalid-feedback">{{ mensaje }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <div class="d-flex gap-2">
+            {{ form.guardar(class_="btn btn-primary") }}
+            <a class="btn btn-outline-secondary" href="{{ url_for('empleados.listar') }}">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</section>
+{% endblock %}ßpython -c "from app.formularios import EmpleadoForm; print('EmpleadoForm OK')"
