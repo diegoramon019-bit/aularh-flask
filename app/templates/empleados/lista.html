@@ -14,9 +14,10 @@
             <table class="table table-striped align-middle">
                 <thead>
                     <tr>
-                        <th>Documento</th>
-                        <th>Apellido y nombre</th>
-                        <th>Correo electrónico</th>
+                        <th scope="col">Documento</th>
+                        <th scope="col">Apellido y nombre</th>
+                        <th scope="col">Correo electrónico</th>
+                        <th scope="col" class="text-end">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -25,6 +26,12 @@
                             <td>{{ empleado.documento }}</td>
                             <td>{{ empleado.apellido }}, {{ empleado.nombre }}</td>
                             <td>{{ empleado.email }}</td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-primary"
+                                   href="{{ url_for('empleados.editar', empleado_id=empleado.id) }}">
+                                    Editar
+                                </a>
+                            </td>
                         </tr>
                     {% endfor %}
                 </tbody>

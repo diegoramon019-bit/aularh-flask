@@ -16,7 +16,43 @@ def listar():
     empleados = db.session.scalars(consulta).all()
     return render_template("empleados/lista.html", empleados=empleados)
 
+@empleados_bp.route("/<int:empleado_id>/editar", methods=["GET", "POST"])
+def editar(empleado_id):
+    empleado = db.get_or_404(Empleado, empleado_id)
+    form = EmpleadoForm(obj=empleado)
+    error = None
 
+    if form.validate_on_submit():
+        empleado.documento = form.documento.data
+        empleado.nombre = form.nombre.data
+        empleado.apellido = form.apellido.data
+        empleado.email = form.email.data.lower()
+
+        try:
+            db.session.commit()
+        except IntegrityError as exc:
+            db.session.rollback()
+            detalle = str(exc.orig)
+
+            if "UNIQUE constraint failed: empleado.documento" in detalle:
+                form.documento.errors.append(
+                    "Este documento pertenece a otro empleado."
+                )
+            elif "UNIQUE constraint failed: empleado.email" in detalle:
+                form.email.errors.append(
+                    "Este correo pertenece a otro empleado."
+                )
+            else:
+                error = "No se pudieron guardar los cambios."
+        else:
+            return redirect(url_for("empleados.listar"))
+
+    return render_template(
+        "empleados/formulario.html",
+        form=form,
+        error=error,
+        editando=True,
+    )
 @empleados_bp.route("/nuevo", methods=["GET", "POST"])
 def crear():
     form = EmpleadoForm()
@@ -47,4 +83,9 @@ def crear():
         else:
             return redirect(url_for("empleados.listar"))
 
+
+        
+
     return render_template("empleados/formulario.html", form=form, error=error)
+
+    
