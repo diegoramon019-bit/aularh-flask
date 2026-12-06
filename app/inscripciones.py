@@ -1,4 +1,4 @@
-from flask import Blueprint, abort, redirect, render_template, url_for
+from flask import Blueprint, abort, redirect, render_template, request, url_for
 from flask_wtf import FlaskForm
 from sqlalchemy import select
 from sqlalchemy.orm import joinedload
@@ -25,8 +25,12 @@ def listar():
         .order_by(Inscripcion.fecha_inscripcion.desc(), Inscripcion.id.desc())
     )
 
+    filtro = request.args.get("curso", type=int)
+    if filtro is not None:
+        consulta = consulta.where(Inscripcion.curso_id == filtro)
+    cursos = db.session.scalars(select(Curso).order_by(Curso.titulo)).all()
     return render_template(
-        "inscripciones/lista.html",
+        "inscripciones/lista.html", cursos=cursos, filtro=filtro,
         inscripciones=db.session.scalars(consulta).all(),
         form_cancelar=FlaskForm(),
     )

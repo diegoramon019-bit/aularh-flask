@@ -7,7 +7,7 @@ from flask import Flask
 from .extensions import db
 
 
-def create_app():
+def create_app(config_prueba=None):
     app = Flask(__name__)
 
     app.config.from_mapping(
@@ -15,6 +15,8 @@ def create_app():
         SECRET_KEY=os.getenv("AULARH_SECRET_KEY"),
     )
 
+    if config_prueba:
+        app.config.update(config_prueba)
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
     db.init_app(app)
 

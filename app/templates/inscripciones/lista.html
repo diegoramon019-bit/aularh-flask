@@ -9,6 +9,13 @@
         </a>
     </div>
 
+    <form class="d-flex mb-3" method="get">
+        <label for="curso">Participantes por curso</label>
+        <select class="form-select w-auto" id="curso" name="curso">
+            <option value="">Todos los cursos</option>
+            {% for c in cursos %}<option value="{{ c.id }}" {% if c.id == filtro %}selected{% endif %}>{{ c.titulo }} · {{ c.fecha.strftime('%d/%m/%Y') }}</option>{% endfor %}
+        </select><button class="btn btn-outline-primary">Filtrar</button>
+    </form>
     {% if inscripciones %}
         <div class="table-responsive">
             <table class="table table-striped align-middle">
@@ -42,7 +49,7 @@
             </table>
         </div>
     {% else %}
-        <p class="alert alert-info">Todavía no hay empleados inscriptos en cursos.</p>
+        <p class="alert alert-info">No hay inscripciones para esta selección.</p>
     {% endif %}
 
     <a href="{{ url_for('cursos.listar') }}">Ver cupos por curso</a>

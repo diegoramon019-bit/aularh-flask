@@ -1,21 +1,21 @@
-
 {% extends "base.html" %}
-
-{% block titulo %}Inicio | AulaRH | Diego Ramón González Sosa{% endblock %}
-
+{% block titulo %}Panel de formación · AulaRH · Diego Ramón González Sosa{% endblock %}
 {% block contenido %}
-    <section class="bg-white border rounded-3 p-4 p-md-5">
-        <p class="text-primary fw-semibold mb-2">AulaRH · Recursos Humanos</p>
-        <h1 class="mb-3">Capacitaciones internas</h1>
-        <p class="lead mb-0">
-            Organizá cursos, controlá los cupos y consultá qué empleados
-            participan en cada capacitación.
-        </p>
-        <a class="btn btn-primary" href="{{ url_for('cursos.listar') }}">Ver cursos</a>
-
-        <a class="btn btn-outline-primary" href="{{ url_for('inscripciones.listar') }}">
-    Ver inscripciones
-        </a>
-
-    </section>
+<section class="hero"><small>COORDINACIÓN ACADÉMICA</small>
+    <h1>Panel de formación</h1>
+    <p>Organizá los cursos y acompañá la participación de tu equipo.</p><a class="btn btn-primary"
+        href="{{ url_for('inscripciones.crear') }}">Nueva inscripción →</a>
+</section>
+<div class="metrics">{% for label,endpoint in
+    [('Empleados','empleados.listar'),('Cursos','cursos.listar'),('Inscripciones','inscripciones.listar')] %}
+    <a href="{{ url_for(endpoint) }}"><small>{{ label }}</small><strong>{{ totales[loop.index0] }}</strong><span>Ver
+            listado →</span></a>{% endfor %}
+</div>
+<section class="sheet"><small>AGENDA</small>
+    <h2>Próximas capacitaciones</h2>
+    {% for curso,n in agenda %}<div class="agenda"><time>{{ curso.fecha.strftime('%d/%m/%Y') }}</time><strong>{{
+            curso.titulo }}</strong><span>{{ curso.cupo - n }} lugares disponibles</span></div>
+    {% else %}<p>No hay cursos programados desde hoy. <a href="{{ url_for('cursos.crear') }}">Programar un curso</a></p>
+    {% endfor %}
+</section>
 {% endblock %}
