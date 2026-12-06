@@ -25,7 +25,8 @@ def create_app():
     app.register_blueprint(cursos_bp)
     from .inscripciones import inscripciones_bp
     app.register_blueprint(inscripciones_bp)
-
+    from .auth import configurar_auth
+    configurar_auth(app)
     app.register_blueprint(principal_bp)
     app.register_blueprint(empleados_bp)
 

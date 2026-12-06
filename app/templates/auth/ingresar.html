@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<section class="container py-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 430px;">
+        <div class="card-body p-4">
+            <h1 class="h3 mb-2">Ingresar a AulaRH</h1>
+            <p class="text-secondary">Gestión de capacitaciones internas</p>
+
+            {% if error %}
+                <div class="alert alert-danger" role="alert">{{ error }}</div>
+            {% endif %}
+
+            <form method="post">
+                {{ form.hidden_tag() }}
+
+                {% if form.csrf_token.errors %}
+                    <p class="alert alert-warning" role="alert">
+                        Recargá la página y volvé a intentar.
+                    </p>
+                {% endif %}
+
+                <div class="mb-3">
+                    {{ form.usuario.label(class_="form-label") }}
+                    {{ form.usuario(class_="form-control", autocomplete="username") }}
+                    {% for mensaje in form.usuario.errors %}
+                        <small class="text-danger">{{ mensaje }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.clave.label(class_="form-label") }}
+                    {{ form.clave(class_="form-control", autocomplete="current-password") }}
+                    {% for mensaje in form.clave.errors %}
+                        <small class="text-danger">{{ mensaje }}</small>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

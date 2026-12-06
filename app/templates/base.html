@@ -13,6 +13,17 @@
             <a class="navbar-brand" href="{{ url_for('principal.inicio') }}">
                 AulaRH
             </a>
+
+            {% if current_user.is_authenticated %}
+    <form method="post" action="{{ url_for('auth.salir') }}"
+          class="ms-auto d-flex align-items-center gap-3">
+        {{ form_salida.csrf_token(id="csrf-salir") }}
+        <span class="text-white">{{ current_user.nombre_usuario }}</span>
+        <button type="submit" class="btn btn-sm btn-outline-light">
+            Cerrar sesión
+        </button>
+    </form>
+{% endif %}
         </div>
     </nav>
 

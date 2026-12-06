@@ -2,7 +2,7 @@ from datetime import date
 
 from sqlalchemy import CheckConstraint, ForeignKey, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-
+from flask_login import UserMixin
 from .extensions import db
 
 
@@ -59,3 +59,10 @@ class Inscripcion(db.Model):
 
     empleado: Mapped["Empleado"] = relationship(back_populates="inscripciones")
     curso: Mapped["Curso"] = relationship(back_populates="inscripciones") 
+
+class Usuario(UserMixin, db.Model):
+    __tablename__ = "usuario"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nombre_usuario: Mapped[str] = mapped_column(String(80), unique=True)
+    password_hash: Mapped[str] = mapped_column(String(255))
