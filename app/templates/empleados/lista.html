@@ -26,13 +26,19 @@
                             <td>{{ empleado.documento }}</td>
                             <td>{{ empleado.apellido }}, {{ empleado.nombre }}</td>
                             <td>{{ empleado.email }}</td>
+                            
                             <td class="text-end">
                                 <a class="btn btn-sm btn-outline-primary"
                                    href="{{ url_for('empleados.editar', empleado_id=empleado.id) }}">
                                     Editar
                                 </a>
+                                <a class="btn btn-sm btn-outline-danger"
+   href="{{ url_for('empleados.eliminar', empleado_id=empleado.id) }}">
+    Eliminar
+</a>
                             </td>
                         </tr>
+                        
                     {% endfor %}
                 </tbody>
             </table>

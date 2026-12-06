@@ -5,6 +5,7 @@ from sqlalchemy.exc import IntegrityError
 from .extensions import db
 from .formularios import EmpleadoForm
 from .models import Empleado
+from flask_wtf import FlaskForm
 
 
 empleados_bp = Blueprint("empleados", __name__, url_prefix="/empleados")
@@ -15,6 +16,34 @@ def listar():
     consulta = select(Empleado).order_by(Empleado.apellido, Empleado.nombre)
     empleados = db.session.scalars(consulta).all()
     return render_template("empleados/lista.html", empleados=empleados)
+@empleados_bp.route("/<int:empleado_id>/eliminar", methods=["GET", "POST"])
+def eliminar(empleado_id):
+    empleado = db.get_or_404(Empleado, empleado_id)
+    form = FlaskForm()
+    error = None
+    bloqueado = bool(empleado.inscripciones)
+
+    if form.validate_on_submit() and not bloqueado:
+        try:
+            db.session.delete(empleado)
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            # La base también protege la ficha si alguien registra
+            # una inscripción después de abrir la confirmación.
+            bloqueado = bool(empleado.inscripciones)
+            if not bloqueado:
+                error = "No se pudo eliminar el empleado. La ficha se conservó."
+        else:
+            return redirect(url_for("empleados.listar"))
+
+    return render_template(
+        "empleados/eliminar.html",
+        empleado=empleado,
+        form=form,
+        bloqueado=bloqueado,
+        error=error,
+    )
 
 @empleados_bp.route("/<int:empleado_id>/editar", methods=["GET", "POST"])
 def editar(empleado_id):

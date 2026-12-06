@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<section class="container py-4">
+    <div class="card card-body" style="max-width: 620px;">
+        <h1 class="h3 mb-3">Eliminar empleado</h1>
+
+        <p class="mb-1">
+            <strong>{{ empleado.apellido }}, {{ empleado.nombre }}</strong>
+        </p>
+        <p class="text-secondary">Documento: {{ empleado.documento }}</p>
+
+        {% if bloqueado %}
+            <div class="alert alert-warning" role="alert">
+                Este empleado tiene inscripciones en cursos.
+                No se puede eliminar su ficha.
+            </div>
+            <a class="btn btn-outline-secondary align-self-start"
+               href="{{ url_for('empleados.listar') }}">
+                Volver al listado
+            </a>
+        {% else %}
+            {% if error %}
+                <div class="alert alert-danger" role="alert">{{ error }}</div>
+            {% endif %}
+
+            {% if form.csrf_token.errors %}
+                <div class="alert alert-warning" role="alert">
+                    No se pudo validar la confirmación. Recargá la página.
+                </div>
+            {% endif %}
+
+            <p>¿Querés eliminar esta ficha? Esta acción no se puede deshacer.</p>
+
+            <form method="post" class="d-flex gap-2">
+                {{ form.hidden_tag() }}
+
+                <a class="btn btn-outline-secondary"
+                   href="{{ url_for('empleados.listar') }}">
+                    Cancelar
+                </a>
+                <button class="btn btn-danger" type="submit">
+                    Confirmar eliminación
+                </button>
+            </form>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
