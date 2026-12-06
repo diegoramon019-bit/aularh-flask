@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
-from wtforms import EmailField, StringField, SubmitField
-from wtforms.validators import DataRequired, Email, Length
+from wtforms import DateField, EmailField, IntegerField, StringField, SubmitField
+from wtforms.validators import DataRequired, Email, InputRequired, Length, NumberRange
 
 
 def limpiar(valor):
@@ -16,6 +16,7 @@ class EmpleadoForm(FlaskForm):
             Length(max=20, message="Usá hasta 20 caracteres."),
         ],
     )
+
     nombre = StringField(
         "Nombre",
         filters=[limpiar],
@@ -24,6 +25,7 @@ class EmpleadoForm(FlaskForm):
             Length(max=100, message="Usá hasta 100 caracteres."),
         ],
     )
+
     apellido = StringField(
         "Apellido",
         filters=[limpiar],
@@ -32,6 +34,7 @@ class EmpleadoForm(FlaskForm):
             Length(max=100, message="Usá hasta 100 caracteres."),
         ],
     )
+
     email = EmailField(
         "Correo electrónico",
         filters=[limpiar],
@@ -41,4 +44,35 @@ class EmpleadoForm(FlaskForm):
             Length(max=150, message="Usá hasta 150 caracteres."),
         ],
     )
+
     guardar = SubmitField("Guardar empleado")
+
+
+class CursoForm(FlaskForm):
+    titulo = StringField(
+        "Título del curso",
+        filters=[limpiar],
+        validators=[
+            DataRequired(message="Ingresá el título del curso."),
+            Length(max=150, message="Usá hasta 150 caracteres."),
+        ],
+    )
+
+    fecha = DateField(
+        "Fecha del curso",
+        format="%Y-%m-%d",
+        validators=[
+            InputRequired(message="Seleccioná la fecha del curso."),
+        ],
+    )
+
+    cupo = IntegerField(
+        "Cupo máximo",
+        validators=[
+            InputRequired(message="Ingresá el cupo máximo."),
+            NumberRange(min=1, message="El cupo debe ser al menos 1."),
+        ],
+        render_kw={"min": 1},
+    )
+
+    guardar = SubmitField("Guardar curso")
